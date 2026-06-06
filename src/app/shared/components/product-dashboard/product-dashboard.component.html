@@ -1,0 +1,16 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <app-product-form
+            [editObj]="eiditObjPatch"
+            (emitNewObj)="getNewProduct($event)"
+            (emitUpdatedObj)="getUpdatedObj($event)"></app-product-form>
+        </div>
+        <div class="col-md-12">
+            <app-product-list
+            [getAllProducts]="prodArr"
+            (emitEditedObj)="getEditedProduct($event)"
+            (emitRemoveObj)="getRemovedProduct($event)"></app-product-list>
+        </div>
+    </div>
+</div>

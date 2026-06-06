@@ -1,0 +1,53 @@
+<div class="container mt-4" *ngIf="getAllProducts.length > 0; else Nodata">
+    <div class="row">
+
+        <div class="col-md-3 " *ngFor="let product of getAllProducts">
+
+            <div class="card product-card h-100 shadow-sm">
+
+                <img [src]="product.imageUrl" [alt]="product.productName" class="card-img-top product-img">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        {{ product.productName }}
+                    </h5>
+
+                    <p class="mb-1">
+                        <strong>ID:</strong> {{ product.productId }}
+                    </p>
+
+                    <p class="price">
+                        ₹{{ product.price }}
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white border-0 d-flex justify-content-between">
+
+                    <button mat-mini-fab color="primary" (click)="onEditProduct(product)">
+
+                        <mat-icon>edit</mat-icon>
+
+                    </button>
+
+                    <button mat-mini-fab color="warn" (click)="onRemoveProduct(product.productId)">
+
+                        <mat-icon>delete</mat-icon>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<ng-template #Nodata>
+    <div class="alert alert-info text-center">
+        No Products Available
+    </div>
+</ng-template>
